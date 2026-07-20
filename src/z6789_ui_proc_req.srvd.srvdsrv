@@ -1,0 +1,4 @@
+@EndUserText.label: 'Internal Procurement Request UI Service'
+define service Z6789_UI_PROC_REQ {
+  expose Z6789_C_PROC_REQ as ProcurementRequest;
+}

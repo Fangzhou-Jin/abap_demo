@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Internal Procurement Request UI",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Procurement Requests"
+  },
+  "ui5AppDetails": {
+    "appId": "z6789uiproc"
+  },
+  "navigation": {
+    "targetMappingId": "Z6789_UI_PROC_UI5R_TM",
+    "semanticObject": "Z6789Procurement",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "Z6789_UI_PROC_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Procurement Requests"
+      }
+    }
+  ]
+}

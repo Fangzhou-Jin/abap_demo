@@ -1,0 +1,10 @@
+@EndUserText.label: 'Procurement Request Authorization'
+@MappingRole: true
+define role Z6789_I_PROC_REQ {
+  grant
+    select
+  on
+    Z6789_I_PROC_REQ
+    where ( requester = $session.user )
+       or ( approver  = $session.user );
+}

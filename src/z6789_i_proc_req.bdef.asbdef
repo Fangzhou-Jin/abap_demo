@@ -1,0 +1,53 @@
+managed implementation in class ZCL_BP_Z6789_I_PROC unique;
+strict ( 2 );
+with draft;
+
+define behavior for Z6789_I_PROC_REQ alias ProcurementRequest
+persistent table z6789_proc_req
+draft table z6789_proc_d
+lock master
+total etag changed_at
+authorization master ( instance, global )
+{
+  field ( readonly, numbering : managed ) req_uuid;
+  field ( readonly ) created_at, requester, approved_at, completed_at, changed_at;
+  field ( mandatory ) title, material_text, company_code, cost_center, currency;
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation ValidateTitle;
+    validation ValidateAmount;
+    validation ValidateReject;
+    validation ValidateCompany;
+    validation ValidateCostCtr;
+    validation ValidateQuantity;
+    validation ValidateCurrency;
+  }
+
+  action Approve result [1] $self;
+  action Reject result [1] $self;
+  action Complete result [1] $self;
+
+  validation ValidateTitle on save { field title, material_text; }
+  validation ValidateAmount on save { field est_amount, status; }
+  validation ValidateReject on save { field status, reject_reason; }
+  validation ValidateCompany on save { field company_code; }
+  validation ValidateCostCtr on save { field cost_center; }
+  validation ValidateQuantity on save { field quantity, status; }
+  validation ValidateCurrency on save { field currency, est_amount; }
+
+  // Only on create. Do NOT add on-save determination that always updates
+  // changed_at (total etag) -> cyclical triggering / RAISE_SHORTDUMP.
+  determination SetDefaults on save { create; }
+  determination SetBizDefaults on save { create; }
+
+  mapping for z6789_proc_req corresponding;
+}
