@@ -10,7 +10,10 @@ total etag changed_at
 authorization master ( instance, global )
 {
   field ( readonly, numbering : managed ) req_uuid;
-  field ( readonly ) created_at, requester, approved_at, completed_at, changed_at;
+  // approver: readonly; filled by Approve OR SetApprover when status=APPROVED
+  // req_id: readonly; auto PR######## in SetDefaults on create
+  field ( readonly ) req_id, created_at, requester, approver,
+                     approved_at, completed_at, changed_at;
   field ( mandatory ) title, material_text, company_code, cost_center, currency;
 
   create;
@@ -36,18 +39,22 @@ authorization master ( instance, global )
   action Reject result [1] $self;
   action Complete result [1] $self;
 
-  validation ValidateTitle on save { field title, material_text; }
-  validation ValidateAmount on save { field est_amount, status; }
-  validation ValidateReject on save { field status, reject_reason; }
-  validation ValidateCompany on save { field company_code; }
-  validation ValidateCostCtr on save { field cost_center; }
-  validation ValidateQuantity on save { field quantity, status; }
-  validation ValidateCurrency on save { field currency, est_amount; }
+  // Use create/update (not field triggers): empty untouched fields on Create
+  // would never fire { field ... } validations.
+  validation ValidateTitle on save { create; update; }
+  validation ValidateAmount on save { create; update; }
+  validation ValidateReject on save { create; update; }
+  validation ValidateCompany on save { create; update; }
+  validation ValidateCostCtr on save { create; update; }
+  validation ValidateQuantity on save { create; update; }
+  validation ValidateCurrency on save { create; update; }
 
-  // Only on create. Do NOT add on-save determination that always updates
-  // changed_at (total etag) -> cyclical triggering / RAISE_SHORTDUMP.
+  // Only on create for defaults. Do NOT update changed_at (total etag) here.
+  // SetDefaults also assigns Request ID (PR########) on create; req_id is readonly.
   determination SetDefaults on save { create; }
   determination SetBizDefaults on save { create; }
+  // When status set to APPROVED (Edit VH or Action), fill approver if empty.
+  determination SetApprover on save { create; update; }
 
   mapping for z6789_proc_req corresponding;
 }

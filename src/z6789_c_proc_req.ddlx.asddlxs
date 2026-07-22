@@ -3,9 +3,10 @@
 @UI.updateHidden: false
 @UI.deleteHidden: false
 @UI.headerInfo: {
-  typeName: 'Procurement Request',
-  typeNamePlural: 'Procurement Requests',
-  title: { type: #STANDARD, value: 'title' }
+  typeName: 'Internal Procurement Request',
+  typeNamePlural: 'Internal Procurement Requests',
+  title: { type: #STANDARD, value: 'title' },
+  description: { type: #STANDARD, value: 'material_text' }
 }
 annotate entity Z6789_C_PROC_REQ with
 {
@@ -16,67 +17,68 @@ annotate entity Z6789_C_PROC_REQ with
     label: 'General Information',
     position: 10
   } ]
-  @UI.identification: [ { position: 10 } ]
-  @UI.lineItem: [ { position: 10, label: 'Request ID' } ]
+  @UI.identification: [ { position: 10, label: 'Request ID' } ]
+  @UI.lineItem: [ { position: 10, label: 'Request ID', importance: #HIGH } ]
   req_id;
 
-  @UI.identification: [ { position: 20 } ]
-  @UI.lineItem: [ { position: 20, label: 'Title' } ]
+  @UI.identification: [ { position: 20, label: 'Title' } ]
+  @UI.lineItem: [ { position: 20, label: 'Title', importance: #HIGH } ]
   title;
 
-  @UI.identification: [ { position: 30 } ]
+  @UI.identification: [ { position: 30, label: 'Material / Service' } ]
   @UI.lineItem: [ { position: 30, label: 'Material' } ]
   material_text;
 
-  @UI.identification: [ { position: 35 } ]
+  @UI.identification: [ { position: 35, label: 'Quantity' } ]
   @UI.lineItem: [ { position: 35, label: 'Quantity' } ]
   quantity;
 
-  @UI.identification: [ { position: 36 } ]
+  @UI.identification: [ { position: 36, label: 'Unit' } ]
   unit;
 
-  @UI.lineItem: [ { position: 40, label: 'Amount' } ]
-  @UI.identification: [ { position: 37 } ]
+  @UI.lineItem: [ { position: 40, label: 'Amount', importance: #MEDIUM } ]
+  @UI.identification: [ { position: 37, label: 'Estimated Amount' } ]
   est_amount;
 
-  @UI.identification: [ { position: 38 } ]
+  @UI.identification: [ { position: 38, label: 'Currency' } ]
   @UI.selectionField: [ { position: 20 } ]
   currency;
 
-  @UI.identification: [ { position: 40 } ]
+  @UI.identification: [ { position: 40, label: 'Company Code' } ]
   @UI.selectionField: [ { position: 10 } ]
   company_code;
 
-  @UI.identification: [ { position: 45 } ]
+  @UI.identification: [ { position: 45, label: 'Cost Center' } ]
   cost_center;
 
   @UI.lineItem: [ { position: 60, label: 'Requester' } ]
-  @UI.identification: [ { position: 60 } ]
+  @UI.identification: [ { position: 60, label: 'Requester' } ]
   requester;
 
   @UI.lineItem: [ { position: 70, label: 'Approver' } ]
-  @UI.identification: [ { position: 70 } ]
+  @UI.identification: [ { position: 70, label: 'Approver' } ]
   approver;
 
-  @UI.identification: [ { position: 50 } ]
-  @UI.lineItem: [ { position: 50, label: 'Status' } ]
+  @UI.identification: [ { position: 50, label: 'Status' } ]
+  @UI.lineItem: [ { position: 50, label: 'Status', importance: #HIGH } ]
   @UI.selectionField: [ { position: 30 } ]
+  @UI.textArrangement: #TEXT_ONLY
   status;
 
   @UI.multiLineText: true
-  @UI.identification: [ { position: 80 } ]
+  @UI.identification: [ { position: 80, label: 'Reject Reason' } ]
   reject_reason;
 
-  @UI.identification: [ { position: 90 } ]
+  @UI.identification: [ { position: 90, label: 'Created At' } ]
   created_at;
 
-  @UI.identification: [ { position: 91 } ]
+  @UI.identification: [ { position: 91, label: 'Changed At' } ]
   changed_at;
 
-  @UI.identification: [ { position: 92 } ]
+  @UI.identification: [ { position: 92, label: 'Approved At' } ]
   approved_at;
 
-  @UI.identification: [ { position: 93 } ]
+  @UI.identification: [ { position: 93, label: 'Completed At' } ]
   completed_at;
 
   @UI.hidden: true

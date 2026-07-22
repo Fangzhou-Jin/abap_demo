@@ -6,6 +6,7 @@ define root view entity Z6789_C_PROC_REQ
   as projection on Z6789_I_PROC_REQ
 {
   key req_uuid,
+      @EndUserText.label: 'Request ID'
       req_id,
       @EndUserText.label: 'Title'
       title,
@@ -14,9 +15,7 @@ define root view entity Z6789_C_PROC_REQ
       @EndUserText.label: 'Quantity'
       quantity,
       @EndUserText.label: 'Unit'
-      @Consumption.valueHelpDefinition: [ {
-        entity: { name: 'Z6789_I_UnitVH', element: 'Unit' }
-      } ]
+      // Optional Unit VH: add only if Z6789_I_UnitVH is active
       unit,
       @EndUserText.label: 'Estimated Amount'
       @Semantics.amount.currencyCode: 'currency'
@@ -38,6 +37,9 @@ define root view entity Z6789_C_PROC_REQ
       @EndUserText.label: 'Approver'
       approver,
       @EndUserText.label: 'Status'
+      @Consumption.valueHelpDefinition: [ {
+        entity: { name: 'Z6789_I_StatusVH', element: 'Status' }
+      } ]
       status,
       @EndUserText.label: 'Reject Reason'
       reject_reason,
